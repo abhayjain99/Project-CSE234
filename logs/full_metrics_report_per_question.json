@@ -1,0 +1,317 @@
+[
+  {
+    "question_id": 1,
+    "correctness": 1,
+    "faithfulness": 1,
+    "completeness": 4,
+    "rationale": "The answer correctly names List() and Range() and their basic functions, but omits the detailed parameter information (start, end, dtype, uniform sampling) present in the reference."
+  },
+  {
+    "question_id": 2,
+    "correctness": 1,
+    "faithfulness": 1,
+    "completeness": 3,
+    "rationale": "The answer correctly describes sharding and interruptible execution and adds supported details, but omits the swapping/caching mechanisms and overhead mentioned in the reference."
+  },
+  {
+    "question_id": 3,
+    "correctness": 1,
+    "faithfulness": 1,
+    "completeness": 5,
+    "rationale": "The answer correctly lists all three parameters with correct types, defaults, and descriptions, matching the reference and context without adding unsupported information."
+  },
+  {
+    "question_id": 4,
+    "correctness": 1,
+    "faithfulness": 1,
+    "completeness": 5,
+    "rationale": "The answer accurately reflects the reference details about allowed knob types and sampling behavior for both functions, and includes no unsupported information."
+  },
+  {
+    "question_id": 5,
+    "correctness": 0,
+    "faithfulness": 0,
+    "completeness": 2,
+    "rationale": "The answer omits the required 'rapidfireai init --evals' step, uses an incorrect server command, and adds unsupported details, making it inaccurate and only partially covering the reference."
+  },
+  {
+    "question_id": 6,
+    "correctness": 1,
+    "faithfulness": 0,
+    "completeness": 3,
+    "rationale": "The answer lists the four IC Ops correctly but adds details not present in the retrieved context and omits the nuanced behavior described in the reference."
+  },
+  {
+    "question_id": 7,
+    "correctness": 1,
+    "faithfulness": 1,
+    "completeness": 3,
+    "rationale": "The answer correctly describes the function\u2019s purpose and the three injected arguments but omits details about the exact types and the required return format."
+  },
+  {
+    "question_id": 8,
+    "correctness": 0,
+    "faithfulness": 0,
+    "completeness": 2,
+    "rationale": "The answer lists the three backends correctly but incorrectly claims FAISS supports Read and Update modes, which contradicts the reference."
+  },
+  {
+    "question_id": 9,
+    "correctness": 1,
+    "faithfulness": 1,
+    "completeness": 5,
+    "rationale": "The answer lists exactly the columns specified in the reference and retrieved context, with no omissions or additions."
+  },
+  {
+    "question_id": 10,
+    "correctness": 0,
+    "faithfulness": 0,
+    "completeness": 0,
+    "rationale": "The answer provides no information about the three supported search algorithm types, contradicting the reference answer."
+  },
+  {
+    "question_id": 11,
+    "correctness": 0,
+    "faithfulness": 1,
+    "completeness": 2,
+    "rationale": "The answer correctly describes online aggregation but incorrectly claims the three confidence\u2011interval strategies are not listed, contradicting the reference."
+  },
+  {
+    "question_id": 12,
+    "correctness": 0,
+    "faithfulness": 0,
+    "completeness": 5,
+    "rationale": "The answer misstates the error behavior (saying the clone is still created without weights) which is not supported by the reference."
+  },
+  {
+    "question_id": 13,
+    "correctness": 1,
+    "faithfulness": 1,
+    "completeness": 4,
+    "rationale": "The answer correctly explains the purpose and fallback behavior but omits the reference's detail about optional return\u2011dictionary keys."
+  },
+  {
+    "question_id": 14,
+    "correctness": 1,
+    "faithfulness": 1,
+    "completeness": 4,
+    "rationale": "The answer correctly lists the supported dashboards and both specification methods, but omits the specific environment variable names mentioned in the reference."
+  },
+  {
+    "question_id": 15,
+    "correctness": 1,
+    "faithfulness": 1,
+    "completeness": 3,
+    "rationale": "The answer correctly states r, lora_alpha, and target_modules but omits lora_dropout and the typical starting combination, so it is partially complete."
+  },
+  {
+    "question_id": 16,
+    "correctness": 1,
+    "faithfulness": 1,
+    "completeness": 5,
+    "rationale": "The answer accurately restates the omission rule, provides the same example, and includes no contradictory or unsupported claims."
+  },
+  {
+    "question_id": 17,
+    "correctness": 1,
+    "faithfulness": 1,
+    "completeness": 5,
+    "rationale": "The answer correctly states the Python version requirement, verification step, and diagnostic command with its report details, matching the reference and context."
+  },
+  {
+    "question_id": 18,
+    "correctness": 0,
+    "faithfulness": 0,
+    "completeness": 1,
+    "rationale": "The answer incorrectly describes the default template as returning only page_content and omits details about metadata joining and document separation, deviating from the reference."
+  },
+  {
+    "question_id": 19,
+    "correctness": 1,
+    "faithfulness": 1,
+    "completeness": 3,
+    "rationale": "The answer correctly states the return type and difference from run_fit, but omits additional details about rerunning, overlaying plots, and supported config inputs."
+  },
+  {
+    "question_id": 20,
+    "correctness": 1,
+    "faithfulness": 1,
+    "completeness": 3,
+    "rationale": "The answer correctly identifies the two generator config types and their underlying systems, but omits details like specific config class names, SamplingParams, chat completion parameters, multi\u2011config knob handling, and planned future plugins."
+  },
+  {
+    "question_id": 21,
+    "correctness": 1,
+    "faithfulness": 1,
+    "completeness": 5,
+    "rationale": "The answer correctly lists temperature, top_p, and max_tokens with accurate descriptions and notes that other knobs are passed through, matching the reference."
+  },
+  {
+    "question_id": 22,
+    "correctness": 1,
+    "faithfulness": 1,
+    "completeness": 5,
+    "rationale": "The answer correctly lists rpm_limit and tpm_limit, explains they are for throttling to stay within OpenAI quotas, and aligns with the reference and context."
+  },
+  {
+    "question_id": 23,
+    "correctness": 1,
+    "faithfulness": 0,
+    "completeness": 4,
+    "rationale": "The answer correctly describes the semantic similarity pipeline and k selection, but adds unsupported details about grid-search and omits mention of alternative selector and embedding dict specifics, reducing completeness and faithfulness."
+  },
+  {
+    "question_id": 24,
+    "correctness": 0,
+    "faithfulness": 0,
+    "completeness": 0,
+    "rationale": "The answer provides no information about the eval config knobs, contradicting the reference answer."
+  },
+  {
+    "question_id": 25,
+    "correctness": 1,
+    "faithfulness": 0,
+    "completeness": 5,
+    "rationale": "The answer correctly states the required return type and invocation timing, but adds an unsupported claim about being called per data chunk that isn\u2019t in the provided context."
+  },
+  {
+    "question_id": 26,
+    "correctness": 0,
+    "faithfulness": 0,
+    "completeness": 2,
+    "rationale": "The answer omits the specific TRL-injected arguments and other key details, and incorrectly claims the docs lack that information."
+  },
+  {
+    "question_id": 27,
+    "correctness": 1,
+    "faithfulness": 0,
+    "completeness": 2,
+    "rationale": "The answer correctly notes the wrapper and list/Range feature but omits key arguments and FSDP details, and adds unsupported mention of optimizer settings."
+  },
+  {
+    "question_id": 28,
+    "correctness": 1,
+    "faithfulness": 1,
+    "completeness": 3,
+    "rationale": "The answer correctly states the wrapper relationship and FSDP note for GRPO, but omits DPO\u2011specific arguments and the FSDP support for RFDPOConfig mentioned in the reference."
+  },
+  {
+    "question_id": 29,
+    "correctness": 1,
+    "faithfulness": 1,
+    "completeness": 4,
+    "rationale": "The answer correctly defines a leaf config and its one\u2011to\u2011one relationship with runs, matching the reference, though it omits the detail about runs receiving unique run_id identifiers."
+  },
+  {
+    "question_id": 30,
+    "correctness": 1,
+    "faithfulness": 1,
+    "completeness": 5,
+    "rationale": "The answer correctly lists all four tabs with accurate, context\u2011supported descriptions."
+  },
+  {
+    "question_id": 31,
+    "correctness": 1,
+    "faithfulness": 1,
+    "completeness": 5,
+    "rationale": "The answer accurately restates the recommended .cache cleanup, experiment artifact management, and LoRA adapter note without adding unsupported information."
+  },
+  {
+    "question_id": 32,
+    "correctness": 0,
+    "faithfulness": 1,
+    "completeness": 2,
+    "rationale": "The answer correctly states the dataset and example count but incorrectly omits the base models, which are part of the reference answer."
+  },
+  {
+    "question_id": 33,
+    "correctness": 1,
+    "faithfulness": 0,
+    "completeness": 3,
+    "rationale": "The answer correctly describes three of the four configurations but omits the combined loss configuration and adds an unsupported claim about the loss type for the high divergence setup."
+  },
+  {
+    "question_id": 34,
+    "correctness": 1,
+    "faithfulness": 1,
+    "completeness": 5,
+    "rationale": "The answer accurately lists all five reward functions, their point values, and what each rewards, matching the reference without adding unsupported information."
+  },
+  {
+    "question_id": 35,
+    "correctness": 0,
+    "faithfulness": 1,
+    "completeness": 1,
+    "rationale": "The answer omits the detailed components and knobs (specific models, FAISS, chunking, retrieval sizes, reranker, generator variants) described in the reference."
+  },
+  {
+    "question_id": 36,
+    "correctness": 1,
+    "faithfulness": 1,
+    "completeness": 2,
+    "rationale": "The answer correctly describes the prompt manager setup but omits details on generator models, reasoning effort levels, k values, and total configuration combinations."
+  },
+  {
+    "question_id": 37,
+    "correctness": 1,
+    "faithfulness": 1,
+    "completeness": 3,
+    "rationale": "The answer correctly describes RapidFire AI and its three-way communication, but omits details about automatic backend optimization and hardware flexibility mentioned in the reference."
+  },
+  {
+    "question_id": 38,
+    "correctness": 1,
+    "faithfulness": 1,
+    "completeness": 5,
+    "rationale": "The answer correctly lists all three tutorials and their respective workflow types, matching the reference without factual errors."
+  },
+  {
+    "question_id": 39,
+    "correctness": 1,
+    "faithfulness": 1,
+    "completeness": 2,
+    "rationale": "The answer correctly states the installation and init steps and token acquisition, but omits the rapidfireai start command and several gated\u2011model details such as installing huggingface\u2011hub, the hf auth login command, requesting model access, and the approval timeline."
+  },
+  {
+    "question_id": 40,
+    "correctness": 1,
+    "faithfulness": 1,
+    "completeness": 4,
+    "rationale": "The answer correctly describes the purpose and timing of postprocess_fn but omits the detail about the 'generated_text' key and the SciFact example."
+  },
+  {
+    "question_id": 41,
+    "correctness": 1,
+    "faithfulness": 1,
+    "completeness": 3,
+    "rationale": "The answer correctly states the main disadvantages of downsampling but omits the variance\u2011related risk and checkpoint\u2011management issue, so it only partially covers the reference."
+  },
+  {
+    "question_id": 42,
+    "correctness": 1,
+    "faithfulness": 1,
+    "completeness": 5,
+    "rationale": "The answer accurately lists all three GPU requirements and the recommendation, matching the reference without adding unsupported information."
+  },
+  {
+    "question_id": 43,
+    "correctness": 1,
+    "faithfulness": 1,
+    "completeness": 5,
+    "rationale": "The answer accurately repeats all three steps from the reference without adding unsupported information."
+  },
+  {
+    "question_id": 44,
+    "correctness": 0,
+    "faithfulness": 1,
+    "completeness": 1,
+    "rationale": "The answer lists only three arguments, omitting most of the arguments described in the reference answer."
+  },
+  {
+    "question_id": 45,
+    "correctness": 1,
+    "faithfulness": 1,
+    "completeness": 4,
+    "rationale": "The answer correctly explains the additive vs average/proportion nature with appropriate examples, matching the reference, but omits the extra details about specifying metric type and value range."
+  }
+]

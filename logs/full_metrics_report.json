@@ -1,0 +1,19 @@
+{
+  "config_name": "output_validation",
+  "n_questions": 45,
+  "retrieval": {
+    "precision_at_5": 0.2844,
+    "recall_at_5": 0.8833,
+    "f1_at_5": 0.4166,
+    "retrieval_score": 0.5281
+  },
+  "generation_released_metrics": {
+    "correctness": 0.7556,
+    "faithfulness": 0.7333,
+    "completeness_raw": 3.3778,
+    "completeness_norm": 0.6756,
+    "generation_score": 0.7215
+  },
+  "leaderboard_estimate_released_only": 0.6248,
+  "note": "Leaderboard estimate uses only the 3 released generation metrics; the actual formula includes 2 hidden binary metrics that the TAs apply on the hidden test set."
+}

@@ -1,0 +1,10 @@
+[
+  {
+    "config_name": "output_validation",
+    "n_questions": 45,
+    "correctness_mean": 0.7111,
+    "faithfulness_mean": 0.6889,
+    "completeness_mean": 2.7778,
+    "generation_score": 0.6519
+  }
+]

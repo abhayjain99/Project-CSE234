@@ -1,0 +1,194 @@
+[
+  {
+    "question_id": 1,
+    "question": "Which TCP ports are used in the example commands for MLflow, the dispatcher, and the frontend server when resolving port conflicts on a RapidFire AI instance?",
+    "reference_answer": "The documentation shows killing processes on port 8852 for MLflow, 8851 for the dispatcher, and 8853 for the frontend server (e.g., using lsof and kill -9 on those listening ports).",
+    "source_evidence": [
+      { "file": "troubleshooting.rst", "lines": [46, 50] }
+    ]
+  },
+  {
+    "question_id": 2,
+    "question": "What does get_results() return, and which columns are documented for the DataFrame that comes back from it?",
+    "reference_answer": "get_results() returns a DataFrame. The returned DataFrame is described as including columns: run ID, step number, loss, and one column per metric plot displayed on the dashboard.",
+    "source_evidence": [
+      { "file": "experiment.rst", "lines": [244, 253] }
+    ]
+  },
+  {
+    "question_id": 3,
+    "question": "What happens to the experiment name in RapidFire AI if you reuse a name from a previous experiment by mistake?",
+    "reference_answer": "Every experiment is expected to have a unique user-given name; if you mistakenly reuse a previous name, RapidFire AI appends a suffix similar to what filesystems do to keep names distinct.",
+    "source_evidence": [
+      { "file": "experiment.rst", "lines": [9, 10] }
+    ]
+  },
+  {
+    "question_id": 4,
+    "question": "What environment variable should you set before running rapidfireai start to restrict RapidFire to specific GPU index(es), and when must it be set in a script?",
+    "reference_answer": "Set CUDA_VISIBLE_DEVICES (for example to a single index like 2, or a comma-separated list like 0,2) before running rapidfireai start. If you set it from a Python script, you should set the environment before importing or starting RapidFire in that script.",
+    "source_evidence": [
+      { "file": "troubleshooting.rst", "lines": [55, 75] }
+    ]
+  },
+  {
+    "question_id": 5,
+    "question": "In the adaptive execution model, what are chunks (shards) and how does scheduling work across them?",
+    "reference_answer": "RapidFire randomly shards the training or evaluation dataset into chunks (also called shards). Instead of each run finishing the full dataset before the engine moves on, the system schedules all runs on one shard at a time, then cycles through the shards for subsequent rounds.",
+    "source_evidence": [
+      { "file": "difference.rst", "lines": [4, 9] }
+    ]
+  },
+  {
+    "question_id": 6,
+    "question": "How much runtime overhead does the documentation attribute to model and adapter swapping in the sharded, concurrent execution model on one GPU, according to the measured figure discussion?",
+    "reference_answer": "In the one-GPU illustration, swapping overhead (shown as a thin band in the figure) is described as minimal, less than 5% of runtime, attributed to the shared-memory-based caching and related memory management.",
+    "source_evidence": [
+      { "file": "difference.rst", "lines": [20, 24] }
+    ]
+  },
+  {
+    "question_id": 7,
+    "question": "In the FiQA RAG tutorial, how many total model/chunking/reranking combinations are launched, and what grid dimensions produce that number?",
+    "reference_answer": "A simple grid search launches 8 total combinations, coming from 2 generator model sizes, 2 chunking strategies, and 2 reranking top-n values, with all other RAG pipeline knobs held fixed across configs.",
+    "source_evidence": [
+      { "file": "rag_fiqa.rst", "lines": [30, 43] }
+    ]
+  },
+  {
+    "question_id": 8,
+    "question": "What benchmark and task framing does the FiQA tutorial use, according to the documentation for its dataset and prompt design?",
+    "reference_answer": "The tutorial works through Retrieval-Augmented Generation for a financial opinion Q&A chatbot. It uses the FiQA dataset from the BEIR benchmark; the questions come with a retrieval corpus, and the prompt style defines the assistant as a financial advisor with retrieved context alongside user queries.",
+    "source_evidence": [
+      { "file": "rag_fiqa.rst", "lines": [14, 24] }
+    ]
+  },
+  {
+    "question_id": 9,
+    "question": "Can a single RapidFire AI experiment operate in both fit and eval mode at the same time as of the documented API, and is both modes in one experiment on the roadmap?",
+    "reference_answer": "As of the docs, an experiment can be in either fit or eval mode, not both. The project states it plans to allow both modes in the same experiment in the very near future.",
+    "source_evidence": [
+      { "file": "experiment.rst", "lines": [12, 14] }
+    ]
+  },
+  {
+    "question_id": 10,
+    "question": "After you interrupt a long run_fit() or run_evals(), what should you wait for before you invoke another function on the Experiment, and for how long?",
+    "reference_answer": "The note states only one Experiment class function may run at a time. If you stop a long run_fit or run_evals, you should allow up to about 2 minutes for the Python thread cleanup to finish before starting another function.",
+    "source_evidence": [
+      { "file": "experiment.rst", "lines": [16, 19] }
+    ]
+  },
+  {
+    "question_id": 11,
+    "question": "For run_evals, what is the default choice for num_actors when you omit it, and what upper bound is recommended for CPU-only machines with no GPUs?",
+    "reference_answer": "The num_actors parameter controls per-machine parallel workers; the default is described as the number of GPUs, and the recommendations say to cap around 16 worker processes on machines with no GPUs.",
+    "source_evidence": [
+      { "file": "experiment.rst", "lines": [140, 152] }
+    ]
+  },
+  {
+    "question_id": 12,
+    "question": "How many RapidFire AI experiments are allowed to be alive at once, according to the glossary’s definition of Experiment?",
+    "reference_answer": "The glossary entry for Experiment says that, at any one time, only a single experiment may be live.",
+    "source_evidence": [
+      { "file": "glossary.rst", "lines": [50, 57] }
+    ]
+  },
+  {
+    "question_id": 13,
+    "question": "What files count as an experiment’s artifacts, and which constructor argument controls the folder in which they are written?",
+    "reference_answer": "Artifacts are the files the framework saves in the local path specified by the experiments_path argument in the experiment constructor, including the final and possibly all epoch level checkpoints of every run under run_fit, plus the recorded metrics for that work.",
+    "source_evidence": [
+      { "file": "glossary.rst", "lines": [5, 10] }
+    ]
+  },
+  {
+    "question_id": 14,
+    "question": "For multi-GPU model placement, when must a policy and reference model fit on one GPU, and in which family is automatic cross-GPU partitioning currently noted as still ongoing?",
+    "reference_answer": "In ordinary operation each run’s models for its batch must fit a single device; for DPO and GRPO, both the policy and reference need to co-reside on one GPU. SFT and DPO may use the documented FSDP settings to share a very large model across local GPUs, while the GRPO case notes that cross-GPU partitioning support is still in progress as of the writing shown.",
+    "source_evidence": [
+      { "file": "issues.rst", "lines": [10, 19] }
+    ]
+  },
+  {
+    "question_id": 15,
+    "question": "Which AutoML integrations and RAG heuristics are explicitly teased in the config-group section as coming soon, alongside the existing grid and random search support?",
+    "reference_answer": "The docs currently ship RFGridSearch and RFRandomSearch, and the roadmap text calls out upcoming AutoML ideas such as SHA, HyperOpt, a binding for Optuna, plus a RAG or context-engineering heuristic under the name syftr that is not yet in the public API as of the document timestamp.",
+    "source_evidence": [
+      { "file": "configs.rst", "lines": [55, 63] }
+    ]
+  },
+  {
+    "question_id": 16,
+    "question": "Where are metrics plotted or shown for fine-tuning versus for RAG or context engineering experiments in the high-level product overview, and is an IC ops panel part of the story?",
+    "reference_answer": "The overview page states that, for the moment, metric figures land on the ML metrics dashboard for the SFT and RFT flows, but RAG or context work displays results in a notebook. It also points out the Interactive Control panel for stopping, resuming, and cloning in-flight work.",
+    "source_evidence": [
+      { "file": "overview.rst", "lines": [25, 27] }
+    ]
+  },
+  {
+    "question_id": 17,
+    "question": "If the Hugging Face token you ran outside the venv is not being picked up by RapidFire AI, which environment fix does troubleshooting recommend, and what extra step applies when using Jupyter notebooks?",
+    "reference_answer": "Re-run the Hugging Face auth steps inside the exact same virtual environment where you installed the package, explicitly activating the venv before huggingface-cli login. In notebooks, you must also restart the kernel to pick up fresh credentials, and the kernel must be tied to the same venv for consistency.",
+    "source_evidence": [
+      { "file": "troubleshooting.rst", "lines": [20, 38] }
+    ]
+  },
+  {
+    "question_id": 18,
+    "question": "When is it unsafe to call end() to tear down a RapidFire experiment object?",
+    "reference_answer": "The end() call clears state for moving on, but the documentation says not to invoke it while a run_fit is still in progress, since that is when workers may still be bound to the run.",
+    "source_evidence": [
+      { "file": "experiment.rst", "lines": [200, 201] }
+    ]
+  },
+  {
+    "question_id": 19,
+    "question": "According to the glossary, which Experiment operations count as the primary Experiment Ops versus which ones are the informational readouts?",
+    "reference_answer": "The glossary’s Experiment Ops entry lists the constructor and the mutating run_fit plus end, then separately labels the informational entry points as get_runs_info and get_results, noting the API is expected to keep expanding to future batching or inference use cases as feedback comes in.",
+    "source_evidence": [
+      { "file": "glossary.rst", "lines": [61, 68] }
+    ]
+  },
+  {
+    "question_id": 20,
+    "question": "What does the gantt example claim about the relative wall-clock time to compare many configs on one GPU with Interactive Control, versus a sequential run schedule?",
+    "reference_answer": "The narrative claims that, with the right stop or clone-mix choices on live curves, a user can line up on the order of nine different configs in roughly the length of time that a purely sequential run would have needed to compare just three, thanks to the shard and IC-ops style workflow.",
+    "source_evidence": [
+      { "file": "difference.rst", "lines": [46, 48] }
+    ]
+  },
+  {
+    "question_id": 21,
+    "question": "How does RapidFire schedule resources when a RAG evaluation stack uses a closed commercial API, compared with when it is driving self-hosted GPU LLMs in the differentiators section?",
+    "reference_answer": "The doc contrasts two regimes: self-hosting keeps the multi-GPU or multi-node scheduling that applies to the fast swap engine, but when every model call goes through a hosted API, the scheduler rebalances host CPU and remote token per minute budgets across configs, steering spend out of unproductive RAG sweeps and toward the stronger combinations even while requests stream out across vendors.",
+    "source_evidence": [
+      { "file": "difference.rst", "lines": [69, 74] }
+    ]
+  },
+  {
+    "question_id": 22,
+    "question": "Besides MLflow, TensorBoard, and Trackio, which major hosted experiment trackers are still marked as on the way for the metrics dashboard, per the product documentation?",
+    "reference_answer": "The dashboard section lists MLflow, TensorBoard, and Trackio as the currently wired backends, and explicitly says Weights and Biases plus CometML are planned additions still marked as on the way rather than in the first-class panel today.",
+    "source_evidence": [
+      { "file": "dashboard.rst", "lines": [11, 30] }
+    ]
+  },
+  {
+    "question_id": 23,
+    "question": "What future automation for Interactive Control is described in Known Issues, and which Experiment API type would gain hooks for that workflow?",
+    "reference_answer": "The roadmap under Known Issues explains that, soon, the Experiment class will let users plug in code-driven, semi-automatic IC op policies driven by the running metrics, since manual button pushes only work when a human is watching, yet scripted or offline use cases also want stop or clone heuristics.",
+    "source_evidence": [
+      { "file": "issues.rst", "lines": [56, 65] }
+    ]
+  },
+  {
+    "question_id": 24,
+    "question": "In the multimodal preprocess example, why does the sample function call rag.get_context with serialize=False, and what document metadata is required beforehand?",
+    "reference_answer": "The multimodal path keeps LangChain documents un-serialized so the pipeline can read image URLs or base64 from each chunk’s metadata after retrieval, which only works if the loader has already used metadata_func to place fields such as image_data on the stored records, matching the example’s metadata lookup loop.",
+    "source_evidence": [
+      { "file": "evalsfunctions.rst", "lines": [102, 121] }
+    ]
+  }
+]

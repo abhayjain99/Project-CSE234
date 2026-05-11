@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+api-key.txt
+.DS_Store
+__MACOSX/
+
+# RapidFire AI native artifacts (kept locally, not committed)
+rapidfire_experiments/
+
+# Outputs you regenerate
+output_validation.json

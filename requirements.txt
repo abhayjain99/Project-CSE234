@@ -1,0 +1,25 @@
+# Core RAG stack
+langchain>=0.3.0
+langchain-community>=0.3.0
+langchain-huggingface>=0.1.0
+langchain-openai>=0.2.0
+
+# Embeddings + vector store
+sentence-transformers>=3.0.0
+faiss-cpu>=1.8.0
+
+# Reranker (cross-encoder)
+# CrossEncoderReranker comes from langchain.retrievers.document_compressors
+
+# Tokenizer for context budgeting
+tiktoken>=0.7.0
+
+# LLM client (OpenAI-compatible, used to talk to TritonAI gateway)
+openai>=1.40.0
+
+# Experimentation framework
+rapidfireai>=0.12.0
+
+# Utilities
+python-dotenv>=1.0.0
+numpy>=1.26.0
